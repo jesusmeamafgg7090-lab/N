@@ -131,17 +131,25 @@ public class MainActivity extends Activity implements BalanceSlider.Listener {
     }
 
     @Override
-    public void onStepChanged(int step) {
-        boolean ok;
+public void onStepChanged(int step) {
+        String problem = null;
         try {
             float value = step / (float) BalanceSlider.HALF_STEPS;
-            ok = Settings.System.putFloat(getContentResolver(), MASTER_BALANCE, value);
+            boolean ok = Settings.System.putFloat(getContentResolver(), MASTER_BALANCE, value);
+            if (!ok) {
+                problem = "putFloat retornou false (o Android recusou gravar).";
+            }
         } catch (Exception e) {
-            ok = false;
+            problem = e.getClass().getSimpleName() + ": " + e.getMessage();
         }
-        if (!ok && !errorShown) {
+        if (problem != null && !errorShown) {
             errorShown = true;
-            Toast.makeText(this, "Não foi possível aplicar o balanço.", Toast.LENGTH_LONG).show();
+            new android.app.AlertDialog.Builder(this)
+                    .setTitle("Erro ao aplicar")
+                    .setMessage(problem + "\n\nAndroid " + Build.VERSION.RELEASE
+                            + " / " + Build.MANUFACTURER + " " + Build.MODEL)
+                    .setPositiveButton("OK", null)
+                    .show();
         }
     }
 
