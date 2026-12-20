@@ -216,12 +216,11 @@ class BalanceSlider extends View {
     }
 
     @Override
-    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         setMeasuredDimension(
-                resolveSize(Math.round(240 * density), widthMeasureS                resolveSize(Math.round(240 * density), widthMeasureSpec),
+                resolveSize(Math.round(240 * density), widthMeasureSpec),
                 resolveSize(Math.round(56 * density), heightMeasureSpec));
-    }
-
+        }
     private float trackLeft() {
         return getPaddingLeft() + thumbPadding;
     }
